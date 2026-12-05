@@ -324,3 +324,4 @@ cmake-build*/
 CMakeLists.txt
 sandbox/
 __pycache__/
+.obsidian/

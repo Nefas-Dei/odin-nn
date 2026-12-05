@@ -59,6 +59,57 @@ The calculation is:
 
 $$z = w_1 x_1 + w_2 x_2 + b$$
 
-```
+---
 
-```
+Imagine one taste-tester who loves 'dark roast' and dislikes lots of milk.
+
+- **Dark roast**: if the coffee is dark, the tester gives a thumbs-up
+- **Milk**: If there is lots of milk, the tester frowns
+- **Decision**: The tester weights 'dark roast' afainst 'too much milk' to decide if the cup tastes good
+
++/ If this taste-tasster gets a cup that is very dark and has almost no milk, what will be their reaction?
+
++/ The tester gets a cup that is very dark, so they want to say positive but there's a lot of milk in it too.
+
+- **Dark roast pull**: Wants to push the score up.
+- **Heavy milk pull** Wants to pull the score down
+
+How will he decide whether the final call leans toward?
+
+In a neural network, the taste-tester doesn't sip a real cup; it uses number to weigh the pulls:
+
+- **+ve weight**: Adds points toward score up (love dark roast)
+- **-ve weight**: Subtracts points toward score down (dislike lots of milk)
+- **Adding them up**: The tester adds those points together to see which side wins overall.
+
+_Eg_:
+
+- dark roast adds `+4` points
+- milk subtracts `-6` points
+
+when we combine `+4` and `-6` leaving `-2`. A -ve score means the tester predicts the coffee tastes bad.
+
+Suppose the coffee actually tasted great in real life, even through the tester gave it a bad score (`-2`).
+
+If we were adjusting how much this taster cares about milk (`-6`). would we make that milk penalty less harsh (closer to `0`) or even harsher (like `-10`).
+
+
+---
+
+| Type | Name | Value |
+|---|---|---:|
+| Input | Roast darkness | 0.8 |
+| Input | Milkiness | 0.2 |
+| Weight | 1 | +4 |
+| Weight | 2 | -6 |
+| Bias | — | 0 |
+
+$$ z = (0.8 *4) + (0.2 *-6) + 0$$
+$$ z = 3.2 - 1.2 = 2.0$$
+
+This is the weighted sum, before applying an activation function.
+
+> The neuron hasn't decided whether the coffee is good yet, it has only calculated a weighted sum.
+
+
+
